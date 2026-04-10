@@ -1,0 +1,26 @@
+[
+    {
+        "slug": "what-is-vibe-coding",
+        "title": "What is Vibe Coding? My Approach to Building with AI",
+        "date": "2026-04-10",
+        "tag": "Vibe Coding",
+        "excerpt": "How I use AI as a collaborative coding partner and why vibe coding is changing the way I build software.",
+        "readTime": "5 min read"
+    },
+    {
+        "slug": "building-financial-models-python",
+        "title": "Automating Financial Models with Python & DART API",
+        "date": "2026-04-05",
+        "tag": "Python",
+        "excerpt": "How I built Project Monkey to automatically generate DCF models, WACC calculations, and PE comps from Korean financial data.",
+        "readTime": "8 min read"
+    },
+    {
+        "slug": "getting-started-ml",
+        "title": "My Machine Learning Journey: Where I Started and What I've Learned",
+        "date": "2026-03-28",
+        "tag": "Machine Learning",
+        "excerpt": "Reflections on my path into ML — the resources, mistakes, and breakthroughs that shaped my understanding.",
+        "readTime": "6 min read"
+    }
+]

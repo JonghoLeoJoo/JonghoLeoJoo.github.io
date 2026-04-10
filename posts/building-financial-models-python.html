@@ -1,0 +1,71 @@
+<h2>The Problem</h2>
+
+<p>
+    If you've ever built a DCF model in Excel, you know the pain. Manually pulling financial
+    statements, calculating WACC components, building sensitivity tables — it's tedious and
+    error-prone. I wanted to automate the entire pipeline.
+</p>
+
+<p>
+    That's how <strong>Project Monkey</strong> was born: a Python tool that fetches real financial
+    data and generates a complete, formatted Excel financial model in seconds.
+</p>
+
+<h2>Architecture</h2>
+
+<p>
+    The system has three layers:
+</p>
+
+<ol>
+    <li><strong>Data Fetching</strong> — Pulls financial statements from DART (Korean market) or
+    SEC EDGAR (US market), plus stock prices from pykrx/yfinance.</li>
+    <li><strong>Financial Calculations</strong> — Computes LTM (Last Twelve Months) figures,
+    WACC components (cost of equity via CAPM, cost of debt, tax shield), and PE comparables.</li>
+    <li><strong>Excel Generation</strong> — Builds a professional 5-sheet workbook using OpenPyXL
+    with proper formatting, formulas, and a scenario dropdown.</li>
+</ol>
+
+<h2>The Five Sheets</h2>
+
+<pre><code>Sheet 1: Financial Statements (IS / BS / CF + 5-year projections)
+Sheet 2: WACC Calculator (CAPM, debt cost, weighted average)
+Sheet 3: DCF Model (FCF projections + sensitivity table)
+Sheet 4: PE Comparables (peer group analysis)
+Sheet 5: Data Validation (31 automated checks)</code></pre>
+
+<h2>Key Technical Challenges</h2>
+
+<h3>Korean IFRS Data Quirks</h3>
+<p>
+    Korean financial statements under K-IFRS have many sub-items that don't map cleanly to
+    standard line items. Current assets, for example, can have a 5-10% discrepancy between
+    the reported total and the sum of individually mapped components. I handle this with
+    tolerance-based validation rather than strict equality checks.
+</p>
+
+<h3>Amount Formatting</h3>
+<p>
+    Korean financials are reported in raw KRW (won), but analysts work in 억원 (hundred millions).
+    The system stores raw amounts internally and converts for display — keeping precision while
+    showing readable numbers.
+</p>
+
+<h3>LTM Calculations</h3>
+<p>
+    Computing Last Twelve Months figures from quarterly data requires careful handling of
+    fiscal year boundaries. The formula is:
+</p>
+
+<pre><code>LTM = Annual (last FY) + Recent Quarter(s) - Same Quarter(s) Last Year</code></pre>
+
+<h2>What I Learned</h2>
+
+<p>
+    Building this project taught me that <strong>domain knowledge matters more than code complexity</strong>.
+    The Python itself is straightforward — the hard part is understanding financial concepts well enough
+    to model them correctly. This is where vibe coding shines: I could focus on getting the finance
+    right while AI helped with the implementation details.
+</p>
+
+<a href="index.html" class="post-back"><i class="fas fa-arrow-left"></i> Back to all posts</a>

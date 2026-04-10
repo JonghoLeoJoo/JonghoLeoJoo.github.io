@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jongho Joo | ML Engineer & Developer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">JJ<span class="accent">.</span></a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://github.com/JonghoLeoJoo" target="_blank" class="nav-icon"><i class="fab fa-github"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    Building with AI & Code
+                </div>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="accent">Jongho Joo</span>
+                </h1>
+                <p class="hero-subtitle">
+                    ML Engineer & Python Developer exploring the intersection of
+                    <span class="accent">machine learning</span>, financial modeling, and
+                    <span class="accent">vibe coding</span>.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#blog" class="btn btn-outline">Read My Blog</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="10">0</span>+
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="5">0</span>+
+                        <span class="stat-label">Repositories</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="3">0</span>+
+                        <span class="stat-label">Blog Posts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title fade-up">About <span class="accent">Me</span></h2>
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <p>
+                        I'm a developer and machine learning enthusiast passionate about building
+                        practical tools with Python. My work spans from financial modeling automation
+                        to web scraping pipelines and ML-powered applications.
+                    </p>
+                    <p>
+                        I believe in <strong>vibe coding</strong> &mdash; the practice of letting curiosity
+                        and intuition guide the development process, leveraging AI as a collaborative
+                        partner to build things that matter.
+                    </p>
+                    <div class="about-cards">
+                        <div class="about-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>Machine Learning</h3>
+                            <p>Building and deploying ML models for real-world applications</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Financial Modeling</h3>
+                            <p>Automated DCF, WACC, and comparable analysis tools</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-code"></i>
+                            <h3>Python Development</h3>
+                            <p>Clean, efficient Python for data pipelines and automation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-skills fade-up">
+                    <h3>Tech Stack</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Scikit-learn</span>
+                        <span class="tag">OpenPyXL</span>
+                        <span class="tag">Selenium</span>
+                        <span class="tag">BeautifulSoup</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Claude API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt" id="projects">
+        <div class="container">
+            <h2 class="section-title fade-up">Featured <span class="accent">Projects</span></h2>
+            <div class="project-filters fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ml">Machine Learning</button>
+                <button class="filter-btn" data-filter="finance">Finance</button>
+                <button class="filter-btn" data-filter="web">Web / Scraping</button>
+            </div>
+            <div class="projects-grid">
+
+                <div class="project-card fade-up" data-category="finance">
+                    <div class="project-header">
+                        <i class="fas fa-folder-open project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/JonghoLeoJoo" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Project Monkey (US)</h3>
+                    <p class="project-desc">
+                        Automated financial model builder that fetches SEC filings, builds DCF models,
+                        WACC calculations, and PE comparables in a formatted Excel workbook.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>OpenPyXL</span><span>SEC API</span><span>yfinance</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up" data-category="finance">
+                    <div class="project-header">
+                        <i class="fas fa-folder-open project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/JonghoLeoJoo" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Project Monkey (Korea)</h3>
+                    <p class="project-desc">
+                        Korean market variant using DART API and pykrx for KRX data.
+                        Generates 5-sheet Excel models with IS/BS/CF, WACC, DCF, and PE comps.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>DART API</span><span>pykrx</span><span>OpenPyXL</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up" data-category="web">
+                    <div class="project-header">
+                        <i class="fas fa-folder-open project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/JonghoLeoJoo" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">CrawlMaster</h3>
+                    <p class="project-desc">
+                        Web scraping framework for e-commerce data collection,
+                        supporting multiple platforms with structured data output.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>Selenium</span><span>BeautifulSoup</span><span>Pandas</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up" data-category="web">
+                    <div class="project-header">
+                        <i class="fas fa-folder-open project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/JonghoLeoJoo" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">E-Commerce Analytics</h3>
+                    <p class="project-desc">
+                        Data collection and analysis pipeline for beauty & skincare market research
+                        across platforms like Amazon, Olive Young, and YesStyle.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>Pandas</span><span>Requests</span><span>Data Analysis</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up" data-category="ml">
+                    <div class="project-header">
+                        <i class="fas fa-folder-open project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/JonghoLeoJoo" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">PromptDCF</h3>
+                    <p class="project-desc">
+                        AI-powered financial analysis tool combining prompt engineering
+                        with discounted cash flow modeling for smarter valuations.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>Claude API</span><span>LLM</span><span>Finance</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up" data-category="ml">
+                    <div class="project-header">
+                        <i class="fas fa-folder-open project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/JonghoLeoJoo" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">KBeaut Research</h3>
+                    <p class="project-desc">
+                        ML-driven market research analyzing Korean beauty trends,
+                        consumer sentiment, and competitive positioning.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>ML</span><span>NLP</span><span>Data Science</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section" id="blog">
+        <div class="container">
+            <h2 class="section-title fade-up">Latest <span class="accent">Blog Posts</span></h2>
+            <p class="section-subtitle fade-up">Thoughts on machine learning, vibe coding, and building with AI</p>
+            <div class="blog-grid" id="blog-grid">
+                <!-- Blog posts loaded dynamically from posts/index.json -->
+            </div>
+            <div class="blog-cta fade-up">
+                <a href="blog/index.html" class="btn btn-outline">View All Posts <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+        <div class="container">
+            <h2 class="section-title fade-up">Get In <span class="accent">Touch</span></h2>
+            <div class="contact-content fade-up">
+                <p class="contact-text">
+                    Interested in collaborating on ML projects, financial tools, or just want to chat about
+                    vibe coding? Feel free to reach out.
+                </p>
+                <div class="contact-links">
+                    <a href="https://github.com/JonghoLeoJoo" target="_blank" class="contact-card">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="mailto:your.email@example.com" class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://linkedin.com/in/" target="_blank" class="contact-card">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <span class="nav-logo">JJ<span class="accent">.</span></span>
+                <p>&copy; 2026 Jongho Joo. Built with curiosity and code.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
