@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Jongho Joo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2235;
+            --bg-card-hover: #1f2a40;
+            --accent: #00d4aa;
+            --accent-dim: rgba(0, 212, 170, 0.15);
+            --accent-glow: rgba(0, 212, 170, 0.3);
+            --text-primary: #e8ecf1;
+            --text-secondary: #8b95a8;
+            --text-muted: #5a6478;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-accent: rgba(0, 212, 170, 0.2);
+            --danger: #ff4d6a;
+            --danger-dim: rgba(255, 77, 106, 0.15);
+            --font-main: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            padding: 0 24px;
+            margin-bottom: 32px;
+            text-decoration: none;
+            display: block;
+        }
+        .sidebar-logo span { color: var(--accent); }
+
+        .sidebar-nav { list-style: none; }
+
+        .sidebar-nav li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav li a:hover,
+        .sidebar-nav li a.active {
+            color: var(--accent);
+            background: var(--accent-dim);
+            border-left-color: var(--accent);
+        }
+
+        .sidebar-nav li a i { width: 20px; text-align: center; }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 24px;
+            left: 0;
+            right: 0;
+            padding: 0 24px;
+        }
+
+        .sidebar-bottom a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .sidebar-bottom a:hover { color: var(--accent); }
+
+        /* Main content */
+        .main {
+            padding: 32px 40px;
+            max-width: 960px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        .btn-primary:hover {
+            background: #00e8bb;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        .btn-danger {
+            background: var(--danger-dim);
+            color: var(--danger);
+            border: 1px solid transparent;
+        }
+        .btn-danger:hover { border-color: var(--danger); }
+
+        .btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+
+        /* Cards / List items */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .card:hover { border-color: var(--border-accent); }
+
+        .card-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .card-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .card-tag {
+            padding: 2px 8px;
+            background: var(--accent-dim);
+            border-radius: 4px;
+            color: var(--accent);
+            font-size: 0.75rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+
+        .form-textarea {
+            min-height: 200px;
+            resize: vertical;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-help {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            gap: 4px;
+            padding: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        }
+
+        .toolbar button {
+            padding: 6px 10px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .toolbar button:hover {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border-color: var(--border-accent);
+        }
+
+        .toolbar-sep {
+            width: 1px;
+            background: var(--border);
+            margin: 4px 6px;
+        }
+
+        .form-textarea.with-toolbar {
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        }
+
+        /* Preview pane */
+        .preview-pane {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            margin-top: 12px;
+            min-height: 150px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .preview-pane h2 { color: var(--text-primary); font-size: 1.4rem; margin: 24px 0 12px; }
+        .preview-pane h3 { color: var(--text-primary); font-size: 1.15rem; margin: 20px 0 10px; }
+        .preview-pane p { margin-bottom: 16px; }
+        .preview-pane code {
+            font-family: var(--font-mono);
+            background: var(--bg-secondary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--accent);
+            font-size: 0.88em;
+        }
+        .preview-pane pre {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .preview-pane pre code { background: none; padding: 0; }
+        .preview-pane ul, .preview-pane ol { padding-left: 24px; margin-bottom: 16px; }
+        .preview-pane blockquote {
+            border-left: 3px solid var(--accent);
+            padding-left: 16px;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 16px 0;
+        }
+
+        /* Login screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .login-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .login-box p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .login-box .form-group { text-align: left; }
+        .login-box .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab:hover { color: var(--text-primary); }
+        .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-sm);
+            color: var(--accent);
+            font-weight: 500;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.error { border-color: var(--danger); color: var(--danger); }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+        .empty-state p { margin-bottom: 20px; }
+
+        /* Hidden */
+        .hidden { display: none !important; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .sidebar {
+                position: fixed;
+                left: -240px;
+                z-index: 100;
+                transition: var(--transition);
+            }
+            .sidebar.open { left: 0; }
+            .main { padding: 24px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .card-row { flex-direction: column; align-items: flex-start; }
+            .card-actions { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-box">
+            <h1>JJ<span style="color: var(--accent);">.</span> Admin</h1>
+            <p>Enter your GitHub Personal Access Token to manage your site.</p>
+            <div class="form-group">
+                <label>GitHub Token</label>
+                <input type="password" class="form-input" id="token-input" placeholder="ghp_xxxxxxxxxxxx">
+                <p class="form-help">
+                    Needs <strong>repo</strong> scope.
+                    <a href="https://github.com/settings/tokens/new?scopes=repo&description=Portfolio+Admin" target="_blank" style="color: var(--accent);">Create one here</a>
+                </p>
+            </div>
+            <button class="btn btn-primary" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Connect
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-layout hidden" id="admin-panel">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a class="sidebar-logo" href="../index.html" target="_blank">JJ<span>.</span> Admin</a>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active" data-page="posts"><i class="fas fa-pen-to-square"></i> Blog Posts</a></li>
+                <li><a href="#" data-page="new-post"><i class="fas fa-plus"></i> New Post</a></li>
+                <li><a href="#" data-page="projects"><i class="fas fa-folder-open"></i> Projects</a></li>
+                <li><a href="#" data-page="settings"><i class="fas fa-gear"></i> Site Settings</a></li>
+            </ul>
+            <div class="sidebar-bottom">
+                <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Site</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <!-- Posts Page -->
+            <div class="page" id="page-posts">
+                <div class="page-header">
+                    <h1><i class="fas fa-pen-to-square"></i> Blog Posts</h1>
+                    <button class="btn btn-primary" onclick="showPage('new-post')"><i class="fas fa-plus"></i> New Post</button>
+                </div>
+                <div id="posts-list"></div>
+            </div>
+
+            <!-- New/Edit Post Page -->
+            <div class="page hidden" id="page-new-post">
+                <div class="page-header">
+                    <h1 id="editor-title"><i class="fas fa-plus"></i> New Post</h1>
+                </div>
+
+                <div class="form-group">
+                    <label>Post Title</label>
+                    <input type="text" class="form-input" id="post-title" placeholder="My Awesome Blog Post">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tag / Category</label>
+                        <input type="text" class="form-input" id="post-tag" placeholder="Machine Learning">
+                    </div>
+                    <div class="form-group">
+                        <label>Read Time</label>
+                        <input type="text" class="form-input" id="post-readtime" placeholder="5 min read">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Excerpt</label>
+                    <input type="text" class="form-input" id="post-excerpt" placeholder="A short summary shown in the blog listing...">
+                </div>
+
+                <div class="form-group">
+                    <label>Content (HTML)</label>
+                    <div class="toolbar">
+                        <button onclick="insertTag('h2')" title="Heading 2"><i class="fas fa-heading"></i> H2</button>
+                        <button onclick="insertTag('h3')" title="Heading 3"><i class="fas fa-heading"></i> H3</button>
+                        <div class="toolbar-sep"></div>
+                        <button onclick="insertTag('strong')" title="Bold"><i class="fas fa-bold"></i></button>
+                        <button onclick="insertTag('em')" title="Italic"><i class="fas fa-italic"></i></button>
+                        <button onclick="insertTag('code')" title="Inline Code"><i class="fas fa-code"></i></button>
+                        <div class="toolbar-sep"></div>
+                        <button onclick="insertBlock('p')" title="Paragraph"><i class="fas fa-paragraph"></i></button>
+                        <button onclick="insertBlock('ul')" title="Unordered List"><i class="fas fa-list-ul"></i></button>
+                        <button onclick="insertBlock('ol')" title="Ordered List"><i class="fas fa-list-ol"></i></button>
+                        <button onclick="insertBlock('blockquote')" title="Quote"><i class="fas fa-quote-left"></i></button>
+                        <button onclick="insertBlock('pre')" title="Code Block"><i class="fas fa-file-code"></i></button>
+                        <div class="toolbar-sep"></div>
+                        <button onclick="insertLink()" title="Link"><i class="fas fa-link"></i></button>
+                    </div>
+                    <textarea class="form-textarea with-toolbar" id="post-content" placeholder="Write your post content in HTML..."></textarea>
+                    <p class="form-help">Write HTML directly. Use the toolbar buttons to insert common elements.</p>
+                </div>
+
+                <div class="form-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="togglePreview(false, this)">Editor</button>
+                        <button class="tab" onclick="togglePreview(true, this)">Preview</button>
+                    </div>
+                    <div class="preview-pane hidden" id="preview-pane"></div>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-primary" id="save-post-btn" onclick="savePost()">
+                        <i class="fas fa-cloud-arrow-up"></i> Publish Post
+                    </button>
+                    <button class="btn btn-outline" onclick="showPage('posts')">Cancel</button>
+                </div>
+                <input type="hidden" id="editing-slug" value="">
+            </div>
+
+            <!-- Projects Page -->
+            <div class="page hidden" id="page-projects">
+                <div class="page-header">
+                    <h1><i class="fas fa-folder-open"></i> Projects</h1>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                    Edit the projects shown on your homepage. Changes are committed directly to your repo.
+                </p>
+                <div id="projects-list"></div>
+                <button class="btn btn-primary" style="margin-top: 16px;" onclick="addProjectCard()">
+                    <i class="fas fa-plus"></i> Add Project
+                </button>
+                <button class="btn btn-outline" style="margin-top: 16px; margin-left: 8px;" onclick="saveProjects()">
+                    <i class="fas fa-cloud-arrow-up"></i> Save All Projects
+                </button>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page hidden" id="page-settings">
+                <div class="page-header">
+                    <h1><i class="fas fa-gear"></i> Site Settings</h1>
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" class="form-input" id="setting-name" placeholder="Jongho Joo">
+                </div>
+                <div class="form-group">
+                    <label>Hero Subtitle</label>
+                    <textarea class="form-textarea" id="setting-subtitle" style="min-height: 80px;" placeholder="ML Engineer & Python Developer..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="text" class="form-input" id="setting-email" placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn URL</label>
+                        <input type="text" class="form-input" id="setting-linkedin" placeholder="https://linkedin.com/in/...">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()">
+                    <i class="fas fa-cloud-arrow-up"></i> Save Settings
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+    /* ============================================================
+       Config
+       ============================================================ */
+    const REPO_OWNER = 'JonghoLeoJoo';
+    const REPO_NAME = 'JonghoLeoJoo.github.io';
+    const API = 'https://api.github.com';
+
+    let TOKEN = '';
+    let postsIndex = [];
+    let editingSlug = null;
+
+    /* ============================================================
+       Auth
+       ============================================================ */
+    function login() {
+        TOKEN = document.getElementById('token-input').value.trim();
+        if (!TOKEN) return toast('Please enter a token', true);
+
+        // Verify token
+        fetchAPI('/user').then(user => {
+            if (user.login) {
+                localStorage.setItem('gh_token', TOKEN);
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                loadPosts();
+            } else {
+                toast('Invalid token', true);
+            }
+        }).catch(() => toast('Invalid token', true));
+    }
+
+    // Auto-login from stored token
+    (function() {
+        const saved = localStorage.getItem('gh_token');
+        if (saved) {
+            TOKEN = saved;
+            document.getElementById('token-input').value = saved;
+            login();
+        }
+    })();
+
+    /* ============================================================
+       GitHub API Helpers
+       ============================================================ */
+    async function fetchAPI(path, options = {}) {
+        const res = await fetch(API + path, {
+            headers: {
+                'Authorization': `Bearer ${TOKEN}`,
+                'Accept': 'application/vnd.github.v3+json',
+                ...options.headers
+            },
+            ...options
+        });
+        return res.json();
+    }
+
+    async function getFile(path) {
+        const data = await fetchAPI(`/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`);
+        if (data.content) {
+            return { content: atob(data.content), sha: data.sha };
+        }
+        return null;
+    }
+
+    async function putFile(path, content, message, sha = null) {
+        const body = {
+            message,
+            content: btoa(unescape(encodeURIComponent(content)))
+        };
+        if (sha) body.sha = sha;
+
+        return fetchAPI(`/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`, {
+            method: 'PUT',
+            body: JSON.stringify(body)
+        });
+    }
+
+    async function deleteFile(path, message, sha) {
+        return fetchAPI(`/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`, {
+            method: 'DELETE',
+            body: JSON.stringify({ message, sha })
+        });
+    }
+
+    /* ============================================================
+       Navigation
+       ============================================================ */
+    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            showPage(link.dataset.page);
+        });
+    });
+
+    function showPage(name) {
+        document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+        document.getElementById('page-' + name).classList.remove('hidden');
+
+        document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+        const navLink = document.querySelector(`.sidebar-nav a[data-page="${name}"]`);
+        if (navLink) navLink.classList.add('active');
+
+        if (name === 'posts') loadPosts();
+        if (name === 'new-post' && !editingSlug) clearEditor();
+        if (name === 'projects') loadProjects();
+        if (name === 'settings') loadSettings();
+    }
+
+    /* ============================================================
+       Blog Posts Management
+       ============================================================ */
+    async function loadPosts() {
+        const container = document.getElementById('posts-list');
+        container.innerHTML = '<p style="color: var(--text-muted);">Loading...</p>';
+
+        try {
+            const file = await getFile('posts/index.json');
+            if (file) {
+                postsIndex = JSON.parse(file.content);
+                renderPostsList();
+            }
+        } catch (e) {
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-pen-to-square"></i><p>No posts yet.</p></div>';
+        }
+    }
+
+    function renderPostsList() {
+        const container = document.getElementById('posts-list');
+        if (postsIndex.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-pen-to-square"></i>
+                    <p>No blog posts yet. Create your first one!</p>
+                    <button class="btn btn-primary" onclick="showPage('new-post')"><i class="fas fa-plus"></i> New Post</button>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = postsIndex.map(post => `
+            <div class="card">
+                <div class="card-row">
+                    <div class="card-info">
+                        <h3>${post.title}</h3>
+                        <div class="card-meta">
+                            <span class="card-tag">${post.tag}</span>
+                            <span>${post.date}</span>
+                            <span>${post.readTime}</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline btn-sm" onclick="editPost('${post.slug}')"><i class="fas fa-edit"></i> Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deletePost('${post.slug}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function clearEditor() {
+        editingSlug = null;
+        document.getElementById('editing-slug').value = '';
+        document.getElementById('post-title').value = '';
+        document.getElementById('post-tag').value = '';
+        document.getElementById('post-readtime').value = '';
+        document.getElementById('post-excerpt').value = '';
+        document.getElementById('post-content').value = '';
+        document.getElementById('editor-title').innerHTML = '<i class="fas fa-plus"></i> New Post';
+        document.getElementById('save-post-btn').innerHTML = '<i class="fas fa-cloud-arrow-up"></i> Publish Post';
+    }
+
+    async function editPost(slug) {
+        editingSlug = slug;
+        const post = postsIndex.find(p => p.slug === slug);
+        if (!post) return;
+
+        document.getElementById('editing-slug').value = slug;
+        document.getElementById('post-title').value = post.title;
+        document.getElementById('post-tag').value = post.tag;
+        document.getElementById('post-readtime').value = post.readTime;
+        document.getElementById('post-excerpt').value = post.excerpt;
+        document.getElementById('editor-title').innerHTML = '<i class="fas fa-edit"></i> Edit Post';
+        document.getElementById('save-post-btn').innerHTML = '<i class="fas fa-cloud-arrow-up"></i> Update Post';
+
+        try {
+            const file = await getFile(`posts/${slug}.html`);
+            if (file) {
+                document.getElementById('post-content').value = file.content;
+            }
+        } catch (e) {
+            toast('Could not load post content', true);
+        }
+
+        showPage('new-post');
+    }
+
+    function titleToSlug(title) {
+        return title.toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-')
+            .substring(0, 60);
+    }
+
+    async function savePost() {
+        const title = document.getElementById('post-title').value.trim();
+        const tag = document.getElementById('post-tag').value.trim();
+        const readTime = document.getElementById('post-readtime').value.trim();
+        const excerpt = document.getElementById('post-excerpt').value.trim();
+        const content = document.getElementById('post-content').value.trim();
+
+        if (!title || !content) return toast('Title and content are required', true);
+
+        const slug = editingSlug || titleToSlug(title);
+        const date = new Date().toISOString().split('T')[0];
+
+        // Build the post HTML with the back link
+        let postHtml = content;
+        if (!postHtml.includes('post-back')) {
+            postHtml += '\n\n<a href="index.html" class="post-back"><i class="fas fa-arrow-left"></i> Back to all posts</a>';
+        }
+
+        try {
+            // Save post HTML file
+            let existingSha = null;
+            try {
+                const existing = await getFile(`posts/${slug}.html`);
+                if (existing) existingSha = existing.sha;
+            } catch (e) {}
+
+            await putFile(
+                `posts/${slug}.html`,
+                postHtml,
+                editingSlug ? `Update post: ${title}` : `Add post: ${title}`,
+                existingSha
+            );
+
+            // Update index
+            const indexFile = await getFile('posts/index.json');
+            let index = indexFile ? JSON.parse(indexFile.content) : [];
+
+            const postData = { slug, title, date, tag: tag || 'General', excerpt: excerpt || '', readTime: readTime || '5 min read' };
+
+            if (editingSlug) {
+                const idx = index.findIndex(p => p.slug === editingSlug);
+                if (idx !== -1) index[idx] = { ...index[idx], ...postData };
+            } else {
+                index.unshift(postData);
+            }
+
+            await putFile(
+                'posts/index.json',
+                JSON.stringify(index, null, 4),
+                editingSlug ? `Update post index: ${title}` : `Add to post index: ${title}`,
+                indexFile ? indexFile.sha : null
+            );
+
+            toast(editingSlug ? 'Post updated!' : 'Post published!');
+            editingSlug = null;
+            showPage('posts');
+        } catch (e) {
+            toast('Error saving post: ' + e.message, true);
+        }
+    }
+
+    async function deletePost(slug) {
+        if (!confirm('Delete this post? This cannot be undone.')) return;
+
+        try {
+            // Delete post file
+            const postFile = await getFile(`posts/${slug}.html`);
+            if (postFile) {
+                await deleteFile(`posts/${slug}.html`, `Delete post: ${slug}`, postFile.sha);
+            }
+
+            // Update index
+            const indexFile = await getFile('posts/index.json');
+            let index = indexFile ? JSON.parse(indexFile.content) : [];
+            index = index.filter(p => p.slug !== slug);
+
+            await putFile(
+                'posts/index.json',
+                JSON.stringify(index, null, 4),
+                `Remove from index: ${slug}`,
+                indexFile.sha
+            );
+
+            toast('Post deleted');
+            loadPosts();
+        } catch (e) {
+            toast('Error deleting post: ' + e.message, true);
+        }
+    }
+
+    /* ============================================================
+       Projects Management
+       ============================================================ */
+    let projectsHtml = '';
+    let projectsFileSha = null;
+
+    async function loadProjects() {
+        const container = document.getElementById('projects-list');
+        container.innerHTML = '<p style="color: var(--text-muted);">Loading...</p>';
+
+        try {
+            const file = await getFile('index.html');
+            if (file) {
+                projectsHtml = file.content;
+                projectsFileSha = file.sha;
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(projectsHtml, 'text/html');
+                const cards = doc.querySelectorAll('.project-card');
+
+                container.innerHTML = '';
+                cards.forEach((card, i) => {
+                    const title = card.querySelector('.project-title')?.textContent || '';
+                    const desc = card.querySelector('.project-desc')?.textContent || '';
+                    const category = card.dataset.category || '';
+                    const techs = Array.from(card.querySelectorAll('.project-tech span')).map(s => s.textContent).join(', ');
+                    const link = card.querySelector('.project-links a')?.href || '';
+
+                    container.innerHTML += `
+                        <div class="card" data-index="${i}">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" class="form-input proj-title" value="${title.trim()}">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select class="form-select proj-category">
+                                        <option value="finance" ${category === 'finance' ? 'selected' : ''}>Finance</option>
+                                        <option value="ml" ${category === 'ml' ? 'selected' : ''}>Machine Learning</option>
+                                        <option value="web" ${category === 'web' ? 'selected' : ''}>Web / Scraping</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>GitHub URL</label>
+                                    <input type="text" class="form-input proj-link" value="${link}">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="form-textarea proj-desc" style="min-height:80px">${desc.trim()}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Technologies (comma-separated)</label>
+                                <input type="text" class="form-input proj-tech" value="${techs}">
+                            </div>
+                            <button class="btn btn-danger btn-sm" onclick="this.closest('.card').remove()"><i class="fas fa-trash"></i> Remove</button>
+                        </div>`;
+                });
+            }
+        } catch (e) {
+            container.innerHTML = '<p style="color: var(--danger);">Error loading projects.</p>';
+        }
+    }
+
+    function addProjectCard() {
+        const container = document.getElementById('projects-list');
+        const i = container.children.length;
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.index = i;
+        card.innerHTML = `
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" class="form-input proj-title" value="" placeholder="Project Name">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select class="form-select proj-category">
+                        <option value="finance">Finance</option>
+                        <option value="ml">Machine Learning</option>
+                        <option value="web">Web / Scraping</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>GitHub URL</label>
+                    <input type="text" class="form-input proj-link" placeholder="https://github.com/...">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-textarea proj-desc" style="min-height:80px" placeholder="What does this project do?"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Technologies (comma-separated)</label>
+                <input type="text" class="form-input proj-tech" placeholder="Python, Flask, ML">
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="this.closest('.card').remove()"><i class="fas fa-trash"></i> Remove</button>`;
+        container.appendChild(card);
+    }
+
+    async function saveProjects() {
+        const cards = document.querySelectorAll('#projects-list .card');
+        let projectsHTML = '';
+
+        cards.forEach(card => {
+            const title = card.querySelector('.proj-title').value.trim();
+            const category = card.querySelector('.proj-category').value;
+            const link = card.querySelector('.proj-link').value.trim();
+            const desc = card.querySelector('.proj-desc').value.trim();
+            const techs = card.querySelector('.proj-tech').value.split(',').map(t => t.trim()).filter(Boolean);
+
+            projectsHTML += `
+                <div class="project-card fade-up" data-category="${category}">
+                    <div class="project-header">
+                        <i class="fas fa-folder-open project-icon"></i>
+                        <div class="project-links">
+                            <a href="${link || '#'}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">${title}</h3>
+                    <p class="project-desc">${desc}</p>
+                    <div class="project-tech">
+                        ${techs.map(t => `<span>${t}</span>`).join('')}
+                    </div>
+                </div>\n`;
+        });
+
+        // Replace projects in index.html
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(projectsHtml, 'text/html');
+        const grid = doc.querySelector('.projects-grid');
+        if (grid) {
+            grid.innerHTML = projectsHTML;
+            const newHtml = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+
+            try {
+                await putFile('index.html', newHtml, 'Update projects', projectsFileSha);
+                toast('Projects saved!');
+                // Refresh sha
+                const updated = await getFile('index.html');
+                if (updated) projectsFileSha = updated.sha;
+                projectsHtml = newHtml;
+            } catch (e) {
+                toast('Error saving projects: ' + e.message, true);
+            }
+        }
+    }
+
+    /* ============================================================
+       Site Settings
+       ============================================================ */
+    async function loadSettings() {
+        try {
+            const file = await getFile('index.html');
+            if (file) {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(file.content, 'text/html');
+
+                const nameEl = doc.querySelector('.hero-title .accent');
+                if (nameEl) document.getElementById('setting-name').value = nameEl.textContent;
+
+                const subtitle = doc.querySelector('.hero-subtitle');
+                if (subtitle) document.getElementById('setting-subtitle').value = subtitle.innerHTML.trim();
+
+                const emailLink = doc.querySelector('a[href^="mailto:"]');
+                if (emailLink) document.getElementById('setting-email').value = emailLink.href.replace('mailto:', '');
+
+                const linkedinLink = doc.querySelector('a[href*="linkedin"]');
+                if (linkedinLink) document.getElementById('setting-linkedin').value = linkedinLink.href;
+            }
+        } catch (e) {}
+    }
+
+    async function saveSettings() {
+        try {
+            const file = await getFile('index.html');
+            if (!file) return toast('Could not load index.html', true);
+
+            let html = file.content;
+
+            const name = document.getElementById('setting-name').value.trim();
+            const subtitle = document.getElementById('setting-subtitle').value.trim();
+            const email = document.getElementById('setting-email').value.trim();
+            const linkedin = document.getElementById('setting-linkedin').value.trim();
+
+            if (email) html = html.replace(/mailto:[^"]*/, `mailto:${email}`);
+            if (linkedin) html = html.replace(/https:\/\/linkedin\.com\/in\/[^"]*/, linkedin);
+
+            await putFile('index.html', html, 'Update site settings', file.sha);
+            toast('Settings saved!');
+        } catch (e) {
+            toast('Error saving settings: ' + e.message, true);
+        }
+    }
+
+    /* ============================================================
+       Editor Toolbar
+       ============================================================ */
+    function insertTag(tag) {
+        const textarea = document.getElementById('post-content');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const selected = textarea.value.substring(start, end) || 'text';
+        const replacement = `<${tag}>${selected}</${tag}>`;
+        textarea.value = textarea.value.substring(0, start) + replacement + textarea.value.substring(end);
+        textarea.focus();
+        textarea.selectionStart = start + tag.length + 2;
+        textarea.selectionEnd = start + tag.length + 2 + selected.length;
+    }
+
+    function insertBlock(tag) {
+        const textarea = document.getElementById('post-content');
+        const start = textarea.selectionStart;
+        const selected = textarea.value.substring(start, textarea.selectionEnd) || 'Content here';
+        let block;
+        if (tag === 'ul') {
+            block = `\n<ul>\n    <li>${selected}</li>\n    <li></li>\n</ul>\n`;
+        } else if (tag === 'ol') {
+            block = `\n<ol>\n    <li>${selected}</li>\n    <li></li>\n</ol>\n`;
+        } else if (tag === 'pre') {
+            block = `\n<pre><code>${selected}</code></pre>\n`;
+        } else {
+            block = `\n<${tag}>\n    ${selected}\n</${tag}>\n`;
+        }
+        textarea.value = textarea.value.substring(0, start) + block + textarea.value.substring(textarea.selectionEnd);
+        textarea.focus();
+    }
+
+    function insertLink() {
+        const url = prompt('Enter URL:');
+        if (!url) return;
+        const textarea = document.getElementById('post-content');
+        const start = textarea.selectionStart;
+        const selected = textarea.value.substring(start, textarea.selectionEnd) || 'link text';
+        const link = `<a href="${url}" target="_blank">${selected}</a>`;
+        textarea.value = textarea.value.substring(0, start) + link + textarea.value.substring(textarea.selectionEnd);
+        textarea.focus();
+    }
+
+    function togglePreview(show, tabEl) {
+        const pane = document.getElementById('preview-pane');
+        const textarea = document.getElementById('post-content');
+        document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+        tabEl.classList.add('active');
+
+        if (show) {
+            pane.innerHTML = textarea.value || '<p style="color: var(--text-muted);">Nothing to preview yet.</p>';
+            pane.classList.remove('hidden');
+        } else {
+            pane.classList.add('hidden');
+        }
+    }
+
+    /* ============================================================
+       Toast
+       ============================================================ */
+    function toast(msg, isError = false) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (isError ? ' error' : '');
+        setTimeout(() => el.className = 'toast', 3000);
+    }
+    </script>
+</body>
+</html>
